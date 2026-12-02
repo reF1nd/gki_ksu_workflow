@@ -42,26 +42,26 @@
 
 | バリアント | SUSFS | Droidspaces | フック方式 |
 | :--- | :---: | :---: | :--- |
-| [KowSU](https://github.com/KOWX712/KernelSU) | ❌ | ❌ | `Kprobes` |
-| [KowSU-DS](https://github.com/KOWX712/KernelSU) | ❌ | ✅ | `Kprobes` |
+| [KowSU](https://github.com/KOWX712/KernelSU) | ❌ | ❌ | `Tracepoint` |
+| [KowSU-DS](https://github.com/KOWX712/KernelSU) | ❌ | ✅ | `Tracepoint` |
 | [KowSU-SUSFS](https://github.com/KOWX712/KernelSU) | ✅ | ❌ | `De-inlined` |
 | [KowSU-SUSFS-DS](https://github.com/KOWX712/KernelSU) | ✅ | ✅ | `De-inlined` |
 | [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ❌ | `Tracepoint` |
 | [KernelSU-Next-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ✅ | `Tracepoint` |
 | [KernelSU-Next-SUSFS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ❌ | `De-inlined` |
 | [KernelSU-Next-SUSFS-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ✅ | `De-inlined` |
-| [KernelSU-Official](https://github.com/tiann/KernelSU) | ❌ | ❌ | `Kprobes` |
-| [KernelSU-Official-DS](https://github.com/tiann/KernelSU) | ❌ | ✅ | `Kprobes` |
+| [KernelSU-Official](https://github.com/tiann/KernelSU) | ❌ | ❌ | `Tracepoint` |
+| [KernelSU-Official-DS](https://github.com/tiann/KernelSU) | ❌ | ✅ | `Tracepoint` |
 | [KernelSU-Official-SUSFS](https://github.com/tiann/KernelSU) | ✅ | ❌ | `De-inlined` |
 | [KernelSU-Official-SUSFS-DS](https://github.com/tiann/KernelSU) | ✅ | ✅ | `De-inlined` |
 | [BakaSU](https://github.com/Baka-SU/BakaSU) | ❌ | ❌ | `Manual` |
 | [BakaSU-DS](https://github.com/Baka-SU/BakaSU) | ❌ | ✅ | `Manual` |
 | [BakaSU-SUSFS](https://github.com/Baka-SU/BakaSU) | ✅ | ❌ | `De-inlined` |
 | [BakaSU-SUSFS-DS](https://github.com/Baka-SU/BakaSU) | ✅ | ✅ | `De-inlined` |
-| [KernelSU-XX](https://github.com/backslashxx/KernelSU) | ❌ | ❌ | `Branch Link` |
-| [KernelSU-XX-DS](https://github.com/backslashxx/KernelSU) | ❌ | ✅ | `Branch Link` |
-| [KernelSU-XX-SUSFS](https://github.com/backslashxx/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-XX-SUSFS-DS](https://github.com/backslashxx/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-XX](https://github.com/RexxSU/KernelSU) | ❌ | ❌ | `Branch Link` |
+| [KernelSU-XX-DS](https://github.com/RexxSU/KernelSU) | ❌ | ✅ | `Branch Link` |
+| [KernelSU-XX-SUSFS](https://github.com/RexxSU/KernelSU) | ✅ | ❌ | `De-inlined` |
+| [KernelSU-XX-SUSFS-DS](https://github.com/RexxSU/KernelSU) | ✅ | ✅ | `De-inlined` |
 | NoKSU | ❌ | ❌ | `—` |
 | NoKSU-DS | ❌ | ✅ | `—` |
 
@@ -81,7 +81,7 @@
 
 ## 📱 マネージャー
 
-選択したアップストリームが提供するマネージャーを使用してください：[KowSU](https://github.com/KOWX712/KernelSU)、[KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)、[KernelSU Official](https://github.com/tiann/KernelSU)、[BakaSU](https://github.com/Baka-SU/BakaSU)、または [KernelSU-XX](https://github.com/backslashxx/KernelSU)。ワークフローは各アップストリーム本来のマネージャー検証を維持し、共通マネージャー APK は同梱しません。
+選択したアップストリームが提供するマネージャーを使用してください：[KowSU](https://github.com/KOWX712/KernelSU)、[KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)、[KernelSU Official](https://github.com/tiann/KernelSU)、[BakaSU](https://github.com/Baka-SU/BakaSU)、または [KernelSU-XX](https://github.com/RexxSU/KernelSU)。ワークフローは各アップストリーム本来のマネージャー検証を維持し、共通マネージャー APK は同梱しません。
 
 ---
 
