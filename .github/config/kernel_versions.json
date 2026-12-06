@@ -86,13 +86,13 @@
       },
       "81": {
         "asb_date": "2026-06",
-        "default_r": "r47",
+        "default_r": "r49",
         "supported_r": [
-          "r47",
+          "r49",
           "none"
         ],
-        "commit": "ea82cdcfcff862a6ea26e64d53fc00fedb09f24e",
-        "commit_date": "2026-11-30 17:22:16 -0800"
+        "commit": "a4cec500cc369bf47894666c8dae660dd0cb2df0",
+        "commit_date": "2026-12-04 09:29:16 -0800"
       },
       "92": {
         "asb_date": "2026-09",
@@ -104,14 +104,14 @@
         "commit": "a908c9588ef0783860228b3bb2a04db2255e0e93",
         "commit_date": "2026-11-19 18:12:55 -0800"
       },
-      "119": {
+      "120": {
         "asb_date": "lts",
         "default_r": "r00",
         "supported_r": [
           "r00"
         ],
-        "commit": "2b5d34ceceb6f9055905f60332e737525ef2bf8d",
-        "commit_date": "2026-11-25 17:49:19 +0000"
+        "commit": "6339582103a28c3dea889354c32b3e7b720a392c",
+        "commit_date": "2026-12-01 20:11:50 +0000"
       }
     },
     "default_clang": "r536225",
