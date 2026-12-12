@@ -30,7 +30,7 @@ on:
       use_fgetpriority:
         required: false
         type: boolean
-        default: true
+        default: false
       use_extra_features:
         required: false
         type: boolean
@@ -375,7 +375,6 @@ jobs:
           kp() { curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/kp.patch" "https://github.com/midori01/KernelSU/commit/$1.patch" && patch -p1 -d KernelSU < "$RUNNER_TEMP/kp.patch"; }
           echo "[+] SUSFS patch: 50_add_susfs_in_gki-${PATCH_VER}.patch"
           bash "$DEINLINED_SCRIPT" "$PATCH_DIR/50_add_susfs_in_gki-${PATCH_VER}.patch" && patch -p1 < deinlined.patch
-          grep -q 'const char \* const \*p;' scripts/kallsyms.c || sed -i 's/^\tif (ksu_susfs_symbol_hide)$/\tconst char * const *p;\n&/' scripts/kallsyms.c
           case "${{ inputs.variant }}" in
             KowSU)
               kp kow
@@ -509,6 +508,7 @@ jobs:
           git clone --filter=blob:none https://github.com/aerath-stuff/fgetpriority.git fgetpriority
           FGP_TAG=$(git -C fgetpriority describe --tags $(git -C fgetpriority rev-list --tags -n 1)) && git -C fgetpriority checkout "tags/$FGP_TAG"
           ln -sfn ../fgetpriority/kernel drivers/fgetpriority
+          sed -i '/^obj-\$(CONFIG_KSU)/i obj-$(CONFIG_FGETPRIORITY) += fgetpriority/' drivers/Makefile
           grep -q "fgetpriority" drivers/Makefile || echo 'obj-$(CONFIG_FGETPRIORITY) += fgetpriority/' >> drivers/Makefile
           grep -q "drivers/fgetpriority/Kconfig" drivers/Kconfig || sed -i '/endmenu/i source "drivers/fgetpriority/Kconfig"' drivers/Kconfig
 

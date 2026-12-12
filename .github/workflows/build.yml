@@ -110,7 +110,7 @@ on:
       use_fgetpriority:
         description: 'fgetpriority'
         required: true
-        default: true
+        default: false
         type: boolean
       use_extra_features:
         description: 'Extra Features & Fixes'
@@ -592,6 +592,10 @@ jobs:
           vpnhide_line "VPNHide Next" commit_info/vpnhide_commit
           nomount_line "NoMount" commit_info/nomount_commit
           fgetpriority_line "fgetpriority" commit_info/fgetpriority_commit
+          if [ "${{ inputs.use_fgetpriority }}" != "true" ] && [ "${{ inputs.ksu_variant }}" != "None" ] &&
+            { [ "${{ inputs.use_extra_features }}" = "true" ] || [ "${{ inputs.ksu_variant }}" = "KernelSU-XX" ]; }; then
+            out "fgetpriority_line=- **fgetpriority**: Built into KernelSU"
+          fi
           ksu_line KowSU kowsu "$(cat commit_info/kowsu_ksu_repo 2>/dev/null)" commit_info/kowsu_ksu_commit
           ksu_line KernelSU-Next kernelsu_next "$(cat commit_info/kernelsu_next_ksu_repo 2>/dev/null)" commit_info/kernelsu_next_ksu_commit
           ksu_line KernelSU-Official kernelsu_official "$(cat commit_info/kernelsu_official_ksu_repo 2>/dev/null)" commit_info/kernelsu_official_ksu_commit
