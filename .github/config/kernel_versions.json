@@ -41,7 +41,7 @@
   },
   "6.12": {
     "android_version": "android16",
-    "default_sub_level": "92",
+    "default_sub_level": "97",
     "use_lts": false,
     "revisions": {
       "23": {
@@ -103,6 +103,16 @@
         ],
         "commit": "a56ce481b288927e7d11fd8e68aaa8d33341d171",
         "commit_date": "2026-12-09 10:06:10 -0800"
+      },
+      "97": {
+        "asb_date": "2026-12",
+        "default_r": "r2",
+        "supported_r": [
+          "r2",
+          "none"
+        ],
+        "commit": "cc011b3a4ceaa2048a6ce6c70c28c668c129a77f",
+        "commit_date": "2026-12-12 04:26:52 +0000"
       },
       "121": {
         "asb_date": "lts",
