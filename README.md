@@ -44,24 +44,24 @@ All kernel version-specific settings are centralized in [`.github/config/kernel_
 | :--- | :---: | :---: | :--- |
 | [KowSU](https://github.com/KOWX712/KernelSU) | ❌ | ❌ | `Tracepoint` |
 | [KowSU-DS](https://github.com/KOWX712/KernelSU) | ❌ | ✅ | `Tracepoint` |
-| [KowSU-SUSFS](https://github.com/KOWX712/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KowSU-SUSFS-DS](https://github.com/KOWX712/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KowSU-SUSFS](https://github.com/KOWX712/KernelSU) | ✅ | ❌ | `Tracepoint` |
+| [KowSU-SUSFS-DS](https://github.com/KOWX712/KernelSU) | ✅ | ✅ | `Tracepoint` |
 | [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ❌ | `Tracepoint` |
 | [KernelSU-Next-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ✅ | `Tracepoint` |
-| [KernelSU-Next-SUSFS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-Next-SUSFS-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-Next-SUSFS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ❌ | `Tracepoint` |
+| [KernelSU-Next-SUSFS-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ✅ | `Tracepoint` |
 | [KernelSU-Official](https://github.com/tiann/KernelSU) | ❌ | ❌ | `Tracepoint` |
 | [KernelSU-Official-DS](https://github.com/tiann/KernelSU) | ❌ | ✅ | `Tracepoint` |
-| [KernelSU-Official-SUSFS](https://github.com/tiann/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-Official-SUSFS-DS](https://github.com/tiann/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-Official-SUSFS](https://github.com/tiann/KernelSU) | ✅ | ❌ | `Tracepoint` |
+| [KernelSU-Official-SUSFS-DS](https://github.com/tiann/KernelSU) | ✅ | ✅ | `Tracepoint` |
 | [BakaSU](https://github.com/Baka-SU/BakaSU) | ❌ | ❌ | `Manual` |
 | [BakaSU-DS](https://github.com/Baka-SU/BakaSU) | ❌ | ✅ | `Manual` |
-| [BakaSU-SUSFS](https://github.com/Baka-SU/BakaSU) | ✅ | ❌ | `De-inlined` |
-| [BakaSU-SUSFS-DS](https://github.com/Baka-SU/BakaSU) | ✅ | ✅ | `De-inlined` |
+| [BakaSU-SUSFS](https://github.com/Baka-SU/BakaSU) | ✅ | ❌ | `Manual` |
+| [BakaSU-SUSFS-DS](https://github.com/Baka-SU/BakaSU) | ✅ | ✅ | `Manual` |
 | [KernelSU-XX](https://github.com/RexxSU/KernelSU) | ❌ | ❌ | `Branch Link` |
 | [KernelSU-XX-DS](https://github.com/RexxSU/KernelSU) | ❌ | ✅ | `Branch Link` |
-| [KernelSU-XX-SUSFS](https://github.com/RexxSU/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-XX-SUSFS-DS](https://github.com/RexxSU/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-XX-SUSFS](https://github.com/RexxSU/KernelSU) | ✅ | ❌ | `Branch Link` |
+| [KernelSU-XX-SUSFS-DS](https://github.com/RexxSU/KernelSU) | ✅ | ✅ | `Branch Link` |
 | NoKSU | ❌ | ❌ | `—` |
 | NoKSU-DS | ❌ | ✅ | `—` |
 
@@ -73,6 +73,7 @@ All kernel version-specific settings are centralized in [`.github/config/kernel_
 >   - `manual` — manually-patched hooks via `scope-min-manual-hooks-v2.3.patch`
 > - `kernelsu_xx_kpatch_compat` — with `branch link hijacking`, applies the KernelPatch compatibility fixes (execve fallback and syscall table mirror skip) to KernelSU-XX
 > - `None` — select it from `ksu_variant` to build a kernel without any KernelSU driver; KernelSU, Extra Features & Fixes and SUSFS are skipped, and the other features (Re:Kernel, VPNHide, NoMount, fgetpriority, Droidspaces, ADIOS, etc.) are built as usual. Artifacts are named `NoKSU_Kernel-*.zip`. `None` is not part of `all` and must be selected on its own.
+> - SUSFS variants use de-inlined SUSFS (SUSFS hooks moved out of inline `#ifdef CONFIG_KSU_SUSFS` blocks into a separate patch). This is not a hook type: they keep the same KernelSU hook type as their non-SUSFS counterpart.
 
 > [!TIP]
 > **Matrix Build Orchestration:** The matrix always produces exactly **1 artifact per variant** — the enabled features (Droidspaces and/or SUSFS) are applied to that single artifact. With all 5 variants selected, this yields **5 builds per sublevel for each kernel version**. Choosing `all` from the `kernel_version` dropdown compiles all configured sublevels across 6.1, 6.6 and 6.12 in parallel for a total of **45 concurrent jobs**.
@@ -92,7 +93,6 @@ Use the manager distributed by the selected upstream: [KowSU](https://github.com
 | `Kprobes` | Dynamically instruments kernel functions at runtime via kprobe breakpoints, offering minimal kernel footprint and broad compatibility. |
 | `Tracepoint` | Hooks into the kernel's static syscall tracepoint infrastructure (`sys_enter`/`sys_exit`) without modifying kernel source. |
 | `Inline` | Compile-time injection via `#ifdef CONFIG_KSU_SUSFS` blocks embedded directly into kernel subsystem source. Uses `static_key` branches for runtime toggling with no reliance on kprobes or LSM hooks. Hardwired into VFS (`exec`, `open`, `stat`, `readdir`, `statfs`), SELinux (`avc`, `hooks`, `services`), input, mounts, and procfs. |
-| `De-inlined` | Applies SUSFS hooks via kernel source patching rather than inline `#ifdef CONFIG_KSU_SUSFS` blocks, providing cleaner separation of SUSFS logic from core kernel subsystems. |
 | `Manual` | Applies static kernel source patches to inject custom hooks directly into core kernel subsystems at compile time. |
 | `Branch Link Hijacking` | Scans kernel text to overwrite call-site branch instructions (`b`/`bl`) directly to hooks without trampoline overhead. Complies with ARM64 Clang CFI. Enabled via `CONFIG_KSU_HACK_ARM64_BRANCH_LINK`. |
 | `Syscall Table Tampering` | High-performance method that directly modifies function pointers in `sys_call_table` for sucompat and `sys_reboot`. Avoids indirect branch (`blr`) overhead and complies with Clang CFI. Enabled via `CONFIG_KSU_TAMPER_SYSCALL_TABLE`. |
@@ -112,11 +112,12 @@ Use the manager distributed by the selected upstream: [KowSU](https://github.com
 | **VPNHide Next** | Integrated [VPNHide Next](https://github.com/soranerai/vpnhide_next_backend) via in-tree kpatch (`CONFIG_VPNHIDE=y`), hiding VPN network interfaces, routing rules, and socket descriptors at the kernel level without relying on dynamic LKM. Links the companion `vpnhide-bridge.zip` module and manager APK (`vpnhide.apk`) from their upstream releases in the release notes. Controlled by the `use_vpnhide` toggle. |
 | **NoMount** | Integrated [NoMount](https://github.com/maxsteeel/nomount) compiled directly into the kernel (`CONFIG_NOMOUNT=y`), a VFS path redirection framework that injects and hides module files without creating mounts or touching `/proc/mounts`. Links the companion `NoMount-*.zip` metamodule from its upstream release in the release notes. Controlled by the `use_nomount` toggle. |
 | **fgetpriority** | Integrated [fgetpriority](https://github.com/aerath-stuff/fgetpriority) compiled directly into the kernel (`CONFIG_FGETPRIORITY=y`), hiding other app UIDs from `getpriority` / `setpriority` / `ioprio_get` / `ioprio_set` probes made by apps. No module installation is required. Controlled by the `use_fgetpriority` toggle (off by default: with Extra Features & Fixes, or on KernelSU-XX, KernelSU already includes the kernel-side fgetpriority interface which can be configured via a userspace toolkit; enable this toggle if you want standalone out-of-the-box hiding without a toolkit). |
+| **RKP Boot State Green** | Integrates an in-tree feature (`CONFIG_RKPVB=y`) that works with the companion [RkpScope](https://github.com/midori01/RkpScope) module to report a green RKP verified-boot state to selected apps. Links the companion `RKP-Scope-*.zip` module from its upstream release in the release notes. Controlled by the `use_rkpvb` toggle. |
 | **Unicode Bypass Fix** | Always enabled. Patches kernel Unicode normalization to prevent filesystem bypass attacks via non-standard Unicode encodings. |
 | **CVE Fixes** | Always enabled. Detects CVE-2026-43499 (rtmutex), CVE-2026-64560 (sighand / POSIX CPU timers) and CVE-2026-98260 (exec / POSIX CPU timers) in the kernel source and applies the fixes when missing; the result for each sublevel is shown in the release notes. |
 | **Network & Filesystem** | Always enabled. TCP BBRv1 (`bbr`) and BBRv3 (`bbr3`), IPSET, enhanced NAT (IPv6 NAT and REDIRECT), and TMPFS xattr / POSIX ACL. |
 | **TCP Congestion Control module** | Each release includes a standalone Magisk / KernelSU ZIP. Its WebUI lists the algorithms registered on the device. A selection takes effect for new TCP connections and is reapplied at boot. Choose **Follow system** to clear it. Updates preserve the selection and use KernelSU native hot installation or live activation on compatible file-based installers. On Magisk, open the module with a KernelSU-compatible WebUI host. Controlled by the `build_tcp_congestion_module` toggle (off by default). |
-| **ADIOS I/O Scheduler** | Optionally integrates [ADIOS](https://github.com/firelzrd/adios) as the built-in default multi-queue I/O scheduler for kernel 6.6 and 6.12 builds. Enabled through the `use_adios` toggle; kernel 6.1 remains unchanged. The separate `build_adios_module` toggle attaches the ADIOS module to 6.6 and 6.12 releases: it loads ADIOS as an LKM on kernels without it (such as stock kernels with LKM-mode KernelSU), only manages scheduler selection when ADIOS is built in, and switches the default scheduler from its WebUI or Action button. The system scheduler is kept until another one is chosen. |
+| **ADIOS I/O Scheduler** | Optionally integrates [ADIOS](https://github.com/firelzrd/adios) as the built-in default multi-queue I/O scheduler for kernel 6.6 and 6.12 builds. Enabled through the `use_adios` toggle; kernel 6.1 remains unchanged. The ADIOS module is built by its own `Build ADIOS Module` workflow, which loads ADIOS as an LKM on kernels without it (such as stock kernels with LKM-mode KernelSU), only manages scheduler selection when ADIOS is built in, and switches the default scheduler from its WebUI or Action button. The system scheduler is kept until another one is chosen. |
 | **LZ4/ZSTD ZRAM Backends** | Optionally updates the kernel's LZ4 and ZSTD implementations from the official LZ4 1.10.0 and Zstandard 1.5.7 releases, with ZRAM backend support enabled for kernel 6.12 (only tested on 6.12.23). Controlled by the `use_lz4_zstd` toggle; 6.1 and 6.6 builds remain unchanged. |
 | **Ccache** | Compiler cache integration with a 60-second wait guard for dependency installation, ensuring accelerated incremental rebuilds across workflow runs. |
 | **Spoofed Build Metadata** | Customizable `kernel name`, `build timestamp`, `user`, and `host` strings for the compiled image. |

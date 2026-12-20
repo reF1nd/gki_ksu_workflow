@@ -44,24 +44,24 @@
 | :--- | :---: | :---: | :--- |
 | [KowSU](https://github.com/KOWX712/KernelSU) | ❌ | ❌ | `Tracepoint` |
 | [KowSU-DS](https://github.com/KOWX712/KernelSU) | ❌ | ✅ | `Tracepoint` |
-| [KowSU-SUSFS](https://github.com/KOWX712/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KowSU-SUSFS-DS](https://github.com/KOWX712/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KowSU-SUSFS](https://github.com/KOWX712/KernelSU) | ✅ | ❌ | `Tracepoint` |
+| [KowSU-SUSFS-DS](https://github.com/KOWX712/KernelSU) | ✅ | ✅ | `Tracepoint` |
 | [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ❌ | `Tracepoint` |
 | [KernelSU-Next-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ❌ | ✅ | `Tracepoint` |
-| [KernelSU-Next-SUSFS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-Next-SUSFS-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-Next-SUSFS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ❌ | `Tracepoint` |
+| [KernelSU-Next-SUSFS-DS](https://github.com/KernelSU-Next/KernelSU-Next) | ✅ | ✅ | `Tracepoint` |
 | [KernelSU-Official](https://github.com/tiann/KernelSU) | ❌ | ❌ | `Tracepoint` |
 | [KernelSU-Official-DS](https://github.com/tiann/KernelSU) | ❌ | ✅ | `Tracepoint` |
-| [KernelSU-Official-SUSFS](https://github.com/tiann/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-Official-SUSFS-DS](https://github.com/tiann/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-Official-SUSFS](https://github.com/tiann/KernelSU) | ✅ | ❌ | `Tracepoint` |
+| [KernelSU-Official-SUSFS-DS](https://github.com/tiann/KernelSU) | ✅ | ✅ | `Tracepoint` |
 | [BakaSU](https://github.com/Baka-SU/BakaSU) | ❌ | ❌ | `Manual` |
 | [BakaSU-DS](https://github.com/Baka-SU/BakaSU) | ❌ | ✅ | `Manual` |
-| [BakaSU-SUSFS](https://github.com/Baka-SU/BakaSU) | ✅ | ❌ | `De-inlined` |
-| [BakaSU-SUSFS-DS](https://github.com/Baka-SU/BakaSU) | ✅ | ✅ | `De-inlined` |
+| [BakaSU-SUSFS](https://github.com/Baka-SU/BakaSU) | ✅ | ❌ | `Manual` |
+| [BakaSU-SUSFS-DS](https://github.com/Baka-SU/BakaSU) | ✅ | ✅ | `Manual` |
 | [KernelSU-XX](https://github.com/RexxSU/KernelSU) | ❌ | ❌ | `Branch Link` |
 | [KernelSU-XX-DS](https://github.com/RexxSU/KernelSU) | ❌ | ✅ | `Branch Link` |
-| [KernelSU-XX-SUSFS](https://github.com/RexxSU/KernelSU) | ✅ | ❌ | `De-inlined` |
-| [KernelSU-XX-SUSFS-DS](https://github.com/RexxSU/KernelSU) | ✅ | ✅ | `De-inlined` |
+| [KernelSU-XX-SUSFS](https://github.com/RexxSU/KernelSU) | ✅ | ❌ | `Branch Link` |
+| [KernelSU-XX-SUSFS-DS](https://github.com/RexxSU/KernelSU) | ✅ | ✅ | `Branch Link` |
 | NoKSU | ❌ | ❌ | `—` |
 | NoKSU-DS | ❌ | ✅ | `—` |
 
@@ -73,6 +73,7 @@
 >   - `manual` — `scope-min-manual-hooks-v2.3.patch`를 통한 수동 후크
 > - `kernelsu_xx_kpatch_compat` — `branch link hijacking` 사용 시 KernelSU-XX에 KernelPatch 호환 수정(execve 폴백 및 syscall table 미러 건너뛰기)을 적용
 > - `None` — `ksu_variant`에서 선택하면 KernelSU 드라이버가 없는 커널을 빌드합니다. KernelSU, Extra Features & Fixes, SUSFS는 건너뛰며 나머지 기능(Re:Kernel, VPNHide, NoMount, fgetpriority, Droidspaces, ADIOS 등)은 평소대로 빌드됩니다. 결과물 이름은 `NoKSU_Kernel-*.zip`입니다. `None`은 `all`에 포함되지 않으므로 단독으로 선택해야 합니다.
+> - SUSFS 배리언트는 디인라인(de-inlined) SUSFS(SUSFS 후크를 인라인 `#ifdef CONFIG_KSU_SUSFS` 블록에서 별도 패치로 분리한 것)를 사용합니다. 이는 후크 방식이 아니며, 대응하는 비 SUSFS 배리언트와 동일한 KernelSU 후크 방식을 유지합니다.
 
 > [!TIP]
 > **매트릭스 빌드 동작 방식:** 매트릭스는 항상 배리언트당 정확히 **단 하나의 결과물**만 생성합니다. 활성화된 기능(Droidspaces / SUSFS)은 해당 결과물에 함께 적용됩니다. 5개 배리언트를 모두 선택하면 각 커널 버전의 **각 서브 레벨당 5개의 빌드**가 실행됩니다. `kernel_version`에서 `all`을 선택하면 6.1 / 6.6 / 6.12의 모든 서브 레벨이 병렬로 컴파일되어 기본 구성 기준 총 **45개의 작업(Job)**이 동시에 실행됩니다.
@@ -92,7 +93,6 @@
 | `Kprobes` | 실행 시 kprobe 브레이크포인트를 사용하여 커널 함수를 동적으로 후킹합니다. 커널에 미치는 영향을 최소화하며 광범위한 호환성을 제공합니다. |
 | `Tracepoint` | 커널의 정적인 syscall tracepoint 인프라(`sys_enter`/`sys_exit`)에 후킹하므로 커널 소스를 수정하지 않습니다. |
 | `Inline` | `#ifdef CONFIG_KSU_SUSFS` 블록을 커널 서브시스템 소스에 직접 삽입하는 컴파일 타임 주입 방식입니다. `static_key` 분기를 통해 런타임에 활성/비활성 전환이 가능하며, kprobe나 LSM 후크에 의존하지 않습니다. VFS(`exec`, `open`, `stat`, `readdir`, `statfs`), SELinux(`avc`, `hooks`, `services`), input, mounts, procfs에 내장됩니다. |
-| `De-inlined` | `#ifdef CONFIG_KSU_SUSFS` 인라인 블록을 사용하는 대신 커널 소스에 패치를 적용하여 SUSFS 후크를 통합합니다. 이를 통해 SUSFS 로직이 코어 커널 서브시스템과 더욱 명확하게 분리됩니다. |
 | `Manual` | 커널 소스에 대한 정적 패치 방식입니다. 컴파일 시 자체 후크를 코어 커널 서브시스템에 직접 주입합니다. |
 | `Branch Link Hijacking` | 커널 text 섹션을 스캔하고 호출 위치의 분기 명령(`b`/`bl`)을 후크로 직접 덮어써 트램펄린 오버헤드를 우회하고 ARM64 Clang CFI를 준수합니다. `CONFIG_KSU_HACK_ARM64_BRANCH_LINK`로 활성화됩니다. |
 | `Syscall Table Tampering` | sucompat(`sys_execve` 등)과 `sys_reboot`에 사용되는 `sys_call_table`의 함수 포인터를 직접 교체하는 고성능 후크 방식입니다. 간접 분기(`blr`) 오버헤드를 방지하고 Clang CFI를 준수합니다. `CONFIG_KSU_TAMPER_SYSCALL_TABLE`로 활성화됩니다. |
@@ -112,11 +112,12 @@
 | **VPNHide Next** | In-tree kpatch(`CONFIG_VPNHIDE=y`)를 통해 [VPNHide Next](https://github.com/soranerai/vpnhide_next_backend)를 통합하여 동적 LKM에 의존하지 않고 커널 수준에서 VPN 네트워크 인터페이스, 라우팅 규칙 및 소켓 디스크립터를 은닉합니다. 함께 사용되는 `vpnhide-bridge.zip` 모듈 및 매니저 APK(`vpnhide.apk`)의 업스트림 다운로드 링크를 릴리스 노트에 추가합니다. `use_vpnhide` 옵션으로 제어합니다. |
 | **NoMount** | [NoMount](https://github.com/maxsteeel/nomount)를 커널에 직접 내장합니다(`CONFIG_NOMOUNT=y`). 마운트를 생성하거나 `/proc/mounts`를 오염시키지 않고 모듈 파일을 주입·은닉하는 VFS 경로 리디렉션 프레임워크입니다. 함께 사용되는 `NoMount-*.zip` 메타모듈의 업스트림 다운로드 링크를 릴리스 노트에 추가합니다. `use_nomount` 옵션으로 제어합니다. |
 | **fgetpriority** | [fgetpriority](https://github.com/aerath-stuff/fgetpriority)를 커널에 직접 내장합니다(`CONFIG_FGETPRIORITY=y`). 앱이 `getpriority` / `setpriority` / `ioprio_get` / `ioprio_set`로 다른 앱의 UID를 탐지하는 결과를 은닉하며, 모듈 설치가 필요 없습니다. `use_fgetpriority` 옵션으로 제어합니다(기본값은 꺼짐: Extra Features & Fixes를 사용하거나 KernelSU-XX를 선택하면 KernelSU에 커널 측 fgetpriority 인터페이스가 내장되어 있으며 사용자 공간 툴킷으로 설정할 수 있습니다. 별도 도구 없이 바로 적용하려면 이 옵션을 활성화하세요). |
+| **RKP 부팅 상태 green 처리** | 커널 내장 기능(`CONFIG_RKPVB=y`)을 통합하여 함께 사용되는 [RkpScope](https://github.com/midori01/RkpScope) 모듈과 연동해 선택한 앱에 보고되는 RKP verified-boot state를 green으로 만듭니다. 함께 사용되는 `RKP-Scope-*.zip` 모듈의 업스트림 릴리스 링크를 릴리스 노트에 추가합니다. `use_rkpvb` 옵션으로 제어합니다. |
 | **유니코드 바이패스 수정** | 항상 활성화됩니다. 비표준 유니코드 인코딩을 이용한 파일시스템 우회 공격을 방지하기 위해 커널의 유니코드 정규화 로직을 패치합니다. |
 | **CVE 수정** | 항상 활성화됩니다. 커널 소스에서 CVE-2026-43499(rtmutex), CVE-2026-64560(sighand / POSIX CPU timers) 및 CVE-2026-98260(exec / POSIX CPU timers)을 검사하고, 수정이 없으면 패치를 적용합니다. 서브레벨별 결과는 릴리스 노트에 표시됩니다. |
 | **네트워크 및 파일시스템** | 항상 활성화됩니다. TCP BBRv1(`bbr`) 및 BBRv3(`bbr3`), IPSET, 향상된 NAT(IPv6 NAT 및 REDIRECT), TMPFS xattr / POSIX ACL. |
 | **TCP 혼잡 제어 모듈** | 각 릴리스에 Magisk / KernelSU용 ZIP이 포함됩니다. WebUI에서 기기 커널에 등록된 알고리즘을 확인하고 새 TCP 연결의 기본값을 변경할 수 있습니다. 선택한 값은 부팅 시 다시 적용되며 **시스템 설정 따르기**로 해제할 수 있습니다. 업데이트 시 설정을 유지하며, KernelSU 기본 핫 설치 또는 호환 파일 기반 설치 프로그램의 즉시 적용을 사용합니다. Magisk에서는 KernelSU 호환 WebUI 앱으로 모듈을 여세요. `build_tcp_congestion_module` 옵션으로 제어합니다(기본값: 꺼짐). |
-| **ADIOS I/O 스케줄러** | 선택적으로 [ADIOS](https://github.com/firelzrd/adios)를 kernel 6.6 및 6.12 빌드의 내장 기본 멀티큐 I/O 스케줄러로 통합합니다. `use_adios` 옵션으로 활성화하며, kernel 6.1은 변경되지 않습니다. 별도의 `build_adios_module` 옵션으로 6.6 및 6.12 릴리스에 ADIOS 모듈을 첨부합니다. ADIOS가 내장되지 않은 커널(LKM 모드 KernelSU를 사용하는 순정 커널 등)에서는 ADIOS를 LKM으로 로드하고, 이미 내장된 경우에는 스케줄러 전환만 담당합니다. 기본 스케줄러는 WebUI 또는 Action 버튼으로 전환할 수 있으며, 다른 스케줄러를 선택하기 전까지는 시스템 스케줄러를 그대로 유지합니다. |
+| **ADIOS I/O 스케줄러** | 선택적으로 [ADIOS](https://github.com/firelzrd/adios)를 kernel 6.6 및 6.12 빌드의 내장 기본 멀티큐 I/O 스케줄러로 통합합니다. `use_adios` 옵션으로 활성화하며, kernel 6.1은 변경되지 않습니다. ADIOS 모듈은 전용 `Build ADIOS Module` 워크플로로 빌드되며, ADIOS가 내장되지 않은 커널(LKM 모드 KernelSU를 사용하는 순정 커널 등)에서는 ADIOS를 LKM으로 로드하고, 이미 내장된 경우에는 스케줄러 전환만 담당합니다. 기본 스케줄러는 WebUI 또는 Action 버튼으로 전환할 수 있으며, 다른 스케줄러를 선택하기 전까지는 시스템 스케줄러를 그대로 유지합니다. |
 | **LZ4/ZSTD ZRAM 백엔드** | 선택적으로 커널의 LZ4 및 ZSTD 구현을 공식 LZ4 1.10.0 및 Zstandard 1.5.7 릴리스로 업데이트하고 커널 6.12(6.12.23에서만 테스트됨)의 ZRAM 백엔드를 활성화합니다. `use_lz4_zstd` 옵션으로 제어하며, 6.1 및 6.6 빌드는 변경되지 않습니다. |
 | **Ccache** | 의존성 설치 완료 후 60초 대기 시간을 두어 컴파일러 캐시를 안전하게 통합합니다. 여러 워크플로우 실행에 걸쳐 안정적이고 강력한 증분 빌드 속도 향상을 제공합니다. |
 | **빌드 메타데이터 커스터마이징** | 컴파일된 이미지에 포함되는 `커널 이름`, `빌드 타임스탬프`, `사용자 이름`, `호스트 이름` 문자열을 자유롭게 설정할 수 있습니다. |
