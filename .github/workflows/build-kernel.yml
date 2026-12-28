@@ -347,19 +347,15 @@ jobs:
           kp() { curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 -o "$RUNNER_TEMP/kp.patch" "https://github.com/midori01/KernelSU/commit/$1.patch" && patch -p1 -d KernelSU < "$RUNNER_TEMP/kp.patch"; }
           case "${{ inputs.variant }}" in
             KowSU)
-              kp kow~2
               kp kow~1
               ;;
             KernelSU-Next)
-              kp next~2
               kp next~1
               ;;
             KernelSU-Official)
-              kp official~2
               kp official~1
               ;;
             BakaSU)
-              kp resuki~2
               kp resuki~1
               ;;
             KernelSU-XX)
