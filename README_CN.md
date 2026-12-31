@@ -113,7 +113,8 @@
 | **NoMount** | 集成的 [NoMount](https://github.com/maxsteeel/nomount) 直接编译进内核（`CONFIG_NOMOUNT=y`），这是一个 VFS 路径重定向框架，无需创建挂载、也不改动 `/proc/mounts` 即可注入和隐藏模块文件。在发布说明中附上配套 `NoMount-*.zip` 元模块的上游发布下载链接。通过 `use_nomount` 开关控制。 |
 | **fgetpriority** | 集成的 [fgetpriority](https://github.com/aerath-stuff/fgetpriority) 直接编译进内核（`CONFIG_FGETPRIORITY=y`），对来自应用的 `getpriority` / `setpriority` / `ioprio_get` / `ioprio_set` 探测隐藏其他应用 UID。无需安装模块。通过 `use_fgetpriority` 开关控制（默认关闭：启用 Extra Features & Fixes 时，或使用 KernelSU-XX 时，KernelSU 已内置内核侧 fgetpriority 接口，需配合用户态工具配置；若希望开箱即用无需额外工具，可手动开启此开关）。 |
 | **RKP 引导状态绿化** | 集成内核内置功能（`CONFIG_RKPVB=y`），配合 [RkpScope](https://github.com/midori01/RkpScope) 模块向指定应用报告 green 的 RKP verified-boot state。在发布说明中附上配套 `RKP-Scope-*.zip` 模块的上游发布下载链接。通过 `use_rkpvb` 开关控制。 |
-| **Unicode 绕过修复** | 始终启用。修补内核 Unicode 规范化，以防止通过非标准 Unicode 编码进行文件系统绕过攻击。 |
+| **Unicode 绕过修复（CVE-2024-43093）** | 始终启用。修补内核 Unicode 规范化，以防止通过非标准 Unicode 编码进行文件系统绕过攻击。 |
+| **FUSE-BPF 泄露修复** | 始终启用。让 FUSE-BPF 对已缓存的目录项也执行查找过滤，防止应用探测其他应用的 `Android/data` 和 `Android/obb` 目录。 |
 | **CVE 修复** | 始终启用。检测内核源码中的 CVE-2026-43499（rtmutex）、CVE-2026-64560（sighand / POSIX CPU timers）与 CVE-2026-98260（exec / POSIX CPU timers），并在缺失时自动应用修复；各子版本的结果显示在发布说明中。 |
 | **网络与文件系统** | 始终启用。TCP BBRv1（`bbr`）与 BBRv3（`bbr3`）、IPSET、增强型 NAT（IPv6 NAT 与 REDIRECT）以及 TMPFS xattr / POSIX ACL。 |
 | **TCP 拥塞控制模块** | 每个 Release 附带独立的 Magisk / KernelSU 安装包。WebUI 列出本机内核已注册的算法，所选算法对新建 TCP 连接立即生效，并在开机后重新应用。选择**跟随系统**可取消设置。更新会保留选择，优先使用 KernelSU 原生热安装，其他兼容的文件式安装器会直接启用新版本。Magisk 用户可通过兼容 KernelSU 的 WebUI 应用打开模块。通过 `build_tcp_congestion_module` 开关控制（默认关闭）。 |
